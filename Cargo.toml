@@ -27,12 +27,12 @@ mock = ["day/mock"]
 name = "dayapp"
 
 [dependencies]
-day = { package = "day-app", version = "0.6.3", features = ["model"] }
-day-piece-settings = { version = "0.6.3" }
+day = { package = "day-app", version = "0.7.5", features = ["model"] }
+day-piece-settings = { version = "0.7.5" }
 # Sound effects, haptics, and the accelerometer that tells which way a phone was turned.
-day-part-sound = "0.6.3"
-day-part-haptics = "0.6.3"
-day-part-sensors = "0.6.3"
+day-part-sound = "0.7.5"
+day-part-haptics = "0.7.5"
+day-part-sensors = "0.7.5"
 # The items are saved as JSON in the preferences (src/model.rs).
 serde = { version = "1", features = ["derive"] }
 # Decodes the art. Pure Rust, MIT or Apache-2.0.
@@ -45,64 +45,65 @@ simd-adler32 = "0.3"
 # The wall clock on the web: wasm32 has no working SystemTime, and Day's web toolkit reads the
 # page's Date.now() for it (src/clock.rs).
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-day-toolkit-dom = "0.6.3"
+day-toolkit-dom = "0.7.5"
 
 # What dialogs need of the window, which Day has no call for (src/ui/window.rs).
 [target.'cfg(target_os = "android")'.dependencies]
-day-bridge = "0.6.3"
-day-platform-android = "0.6.3"
+day-bridge = "0.7.5"
+day-platform-android = "0.7.5"
 
 [build-dependencies]
-day-build = { version = "0.6.3" }
+day-build = { version = "0.7.5" }
 
 
-# Day 0.6.3 plus the changes this game needs that are not in a Day release yet: pixel art drawn
+# Day 0.7.5 plus the changes this game needs that are not in a Day release yet: pixel art drawn
 # without smoothing, every finger reported on its own, a sound clip restarted, and the Menu key.
 # They are on the `islewright` branch of the game's public fork of Day, pinned here by commit so
 # every build, the App Fair's included, compiles the same source; .github/workflows/ci.yml builds
 # the day CLI from the same commit, so move the two together. Drop this table once a Day release
 # carries the changes. A local `day patch --local` checkout still takes precedence over it.
 [patch.crates-io]
-day-app = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-async = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-bridge = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-build = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-core = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-fonts = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-geometry = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-localization = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-localization-ui = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-macros = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-mock = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-model = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-part-clipboard = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-part-haptics = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-part-preferences = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-part-sensors = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-part-sound = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-piece-settings = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-piece-swiftui = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-piece-text-editor = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-pieces = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-platform-android = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-platform-linux = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-platform-macos = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-platform-windows = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-reactive = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-script = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-script-protocol = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-spec = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolchain = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolkit-appkit = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolkit-arkui = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolkit-dom = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolkit-gtk = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolkit-material = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolkit-qt = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolkit-qt-sys = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolkit-uikit = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolkit-winui = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
-day-toolkit-xaml-sys = { git = "https://github.com/Islewright-Roll/day", rev = "27190907f66960ea2ebfc500783e09d7762d2eae" }
+day-app = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-async = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-bridge = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-build = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-core = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-fonts = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-geometry = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-localization = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-localization-ui = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-macros = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-mock = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-model = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-part-clipboard = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-part-haptics = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-part-preferences = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-part-sensors = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-part-sound = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-piece-settings = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-piece-swiftui = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-piece-text-editor = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-pieces = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-platform-android = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-platform-linux = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-platform-macos = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-platform-windows = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-process = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-reactive = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-script = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-script-protocol = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-spec = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolchain = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolkit-appkit = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolkit-arkui = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolkit-dom = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolkit-gtk = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolkit-material = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolkit-qt = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolkit-qt-sys = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolkit-uikit = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolkit-winui = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
+day-toolkit-xaml-sys = { git = "https://github.com/Islewright-Roll/day", rev = "fd93928cdc2eb2f8066c56f4addbf08224a3cacb" }
 
 [workspace]
 

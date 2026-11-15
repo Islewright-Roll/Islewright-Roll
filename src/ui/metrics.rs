@@ -217,7 +217,7 @@ pub fn probes() -> impl Piece {
     let window = window_signal();
     let line = body_line_signal();
     zstack((
-        canvas(move |_, size| report(window, (size.width, size.height))).grow(),
+        canvas(move |_, size| report(window, (size.width, size.height))).grow(Dimension::Both),
         label(SAMPLE)
             .font(Font::Body)
             .single_line()
@@ -226,7 +226,7 @@ pub fn probes() -> impl Piece {
             .a11y(|a| a.hidden()),
     ))
     .a11y(|a| a.hidden())
-    .grow()
+    .grow(Dimension::Both)
 }
 
 #[cfg(test)]

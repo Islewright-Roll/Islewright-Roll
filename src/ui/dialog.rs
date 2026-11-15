@@ -725,7 +725,7 @@ fn view(id: u64, m: &Metrics) -> AnyPiece {
         }
     })
     .a11y(|a| a.hidden())
-    .grow();
+    .grow(Dimension::Both);
     // An overlay, so the panel never sizes the window: just after the screen turns it still has
     // the old window's height, and the window probe would hand that height straight back
     backdrop
@@ -736,7 +736,7 @@ fn view(id: u64, m: &Metrics) -> AnyPiece {
                 .padding(Insets::new(m.pt(y), m.pt(x), 0.0, 0.0)),
         )
         .id(day::id!(dialog))
-        .grow()
+        .grow(Dimension::Both)
         .any()
 }
 

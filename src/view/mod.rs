@@ -278,8 +278,9 @@ pub fn game_screen(host: ScreenHost) -> impl Piece {
         let weak = Rc::downgrade(&screen);
         let (refresh, side) = (screen.host.refresh, screen.host.dice_side);
         Effect::new(move || {
-            refresh.get();
-            side.get();
+            // Read only to subscribe
+            let _ = refresh.get();
+            let _ = side.get();
             let _ = day::safe_area();
             if let Some(s) = weak.upgrade() {
                 s.revision.set(s.host.game.borrow().revision());
@@ -329,14 +330,14 @@ pub fn game_screen(host: ScreenHost) -> impl Piece {
     .on_drag(move |g| drag.drag(g))
     // Phones and tablets report each finger, in place of the taps and drag above
     .on_touch(move |t| fingers.finger(t))
-    // The label goes on the canvas itself: after `.grow()` it would land on a layout wrapper
+    // The label goes on the canvas itself: after `.grow(Dimension::Both)` it would land on a layout wrapper
     // that has no element of its own, and screen readers would never hear it.
     .a11y(|a| {
         a.label(res::str::board_label())
             .hint(res::str::board_hint())
     })
     .id(day::id!(board))
-    .grow()
+    .grow(Dimension::Both)
 }
 
 impl Screen {

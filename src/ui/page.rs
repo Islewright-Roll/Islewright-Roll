@@ -154,7 +154,7 @@ pub fn page(
     ))
     .align(Alignment::TopLeading)
     .id(id)
-    .grow()
+    .grow(Dimension::Both)
     .any()
 }
 
